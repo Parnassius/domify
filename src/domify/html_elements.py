@@ -26,6 +26,7 @@ class HtmlElement(BaseElement):
         "autofocus": v.attribute_bool,
         "class": v.attribute_str,
         "contenteditable": {"true", "false", "plaintext-only", ""},
+        "customelementregistry": v.attribute_bool,
         "dir": {"ltr", "rtl", "auto"},
         "draggable": {"true", "false"},
         "enterkeyhint": {"enter", "done", "go", "next", "previous", "search", "send"},
@@ -677,6 +678,7 @@ class Input(HtmlElement):
         "step": v.attribute_any(
             v.attribute_float_gt_zero, v.attribute_str_literal("any")
         ),
+        "switch": v.attribute_bool,
         "type": {
             "hidden",
             "text",
